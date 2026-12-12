@@ -60,7 +60,7 @@
       </nav>
 
       <div class="sidebar-user">
-        <img class="avatar-img avatar-md sidebar-user-avatar" src="{{ asset('asset/images/avatar/avatar.jpg') }}" alt="User">
+       <img class="avatar-img avatar-md sidebar-user-avatar" src="{{ auth()->user()?->foto ? asset('storage/' . auth()->user()->foto) : asset('asset/images/avatar/avatar.jpg') }}" alt="User">
         <strong>{{ auth()->user()->name ?? 'Pengguna' }}</strong>
         <small class="text-capitalize">{{ auth()->user()->role ?? 'pengunjung' }}</small>
       </div>
@@ -87,7 +87,7 @@
 
             <div class="dropdown">
               <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <img class="avatar-img avatar-sm" src="{{ asset('asset/images/avatar/avatar.jpg') }}" alt="Avatar">
+              <img class="avatar-img avatar-sm" src="{{ auth()->user()?->foto ? asset('storage/' . auth()->user()->foto) : asset('asset/images/avatar/avatar.jpg') }}" alt="Avatar">
                 <span class="profile-name d-none d-sm-inline">{{ auth()->user()->name ?? 'Akun' }}</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
