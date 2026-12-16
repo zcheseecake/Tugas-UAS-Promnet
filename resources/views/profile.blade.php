@@ -35,12 +35,12 @@
           <span class="badge bg-primary text-capitalize px-3 py-2">{{ $user->role ?? 'Pengguna' }}</span>
         </div>
         <div class="card-body p-4">
-          <!-- PENTING: Ditambahkan enctype="multipart/form-data" agar bisa upload file -->
+          
           <form action="/profil" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
-            <!-- Bagian Unggah Foto Profil -->
+            
             <div class="mb-4 p-3 bg-light rounded-3">
               <label class="form-label fw-semibold text-dark d-block mb-2">Foto Profil</label>
               <div class="d-flex align-items-center gap-3 flex-wrap flex-sm-nowrap">
@@ -59,26 +59,26 @@
               </div>
             </div>
 
-            <!-- Nama Lengkap -->
+          
             <div class="mb-3">
               <label for="name" class="form-label fw-semibold">Nama Lengkap</label>
               <input type="text" id="name" name="name" class="form-control" value="{{ old('name', $user->name) }}" required>
             </div>
 
-            <!-- Alamat Email -->
+           
             <div class="mb-3">
               <label for="email" class="form-label fw-semibold">Alamat Email</label>
               <input type="email" id="email" name="email" class="form-control" value="{{ old('email', $user->email) }}" required>
             </div>
 
-            <!-- Password Baru -->
+            
             <div class="mb-4">
               <label for="password" class="form-label fw-semibold">Password Baru <small class="text-muted">(Opsional)</small></label>
               <input type="password" id="password" name="password" class="form-control" placeholder="Kosongkan jika tidak ingin mengganti password">
               <div class="form-text">Minimal 6 karakter jika ingin mengubah password lama.</div>
             </div>
 
-            <!-- Tombol Simpan -->
+           
             <button type="submit" class="btn btn-primary px-4 py-2">
               <i class="bi bi-save me-1"></i> Simpan Perubahan
             </button>
